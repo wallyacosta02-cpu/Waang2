@@ -1,0 +1,2006 @@
+/*======================================================
+                    WAANG V2
+======================================================*/
+
+:root{
+
+    --negro:#111111;
+    --blanco:#ffffff;
+    --gris:#777777;
+    --grisClaro:#f5f5f5;
+    --grisBorde:#e5e5e5;
+
+    --sombra:0 15px 40px rgba(0,0,0,.08);
+
+    --radio:18px;
+
+    --transicion:.35s;
+
+    --ancho:1280px;
+
+}
+
+*{
+
+    margin:0;
+
+    padding:0;
+
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:var(--blanco);
+
+    color:var(--negro);
+
+    overflow-x:hidden;
+
+}
+
+img{
+
+    display:block;
+
+    width:100%;
+
+}
+
+a{
+
+    text-decoration:none;
+
+    color:inherit;
+
+}
+
+button{
+
+    font-family:'Poppins',sans-serif;
+
+}
+
+.container{
+
+    width:92%;
+
+    max-width:var(--ancho);
+
+    margin:auto;
+
+}
+
+/*==========================================
+                HEADER
+==========================================*/
+
+.header{
+
+    position:fixed;
+
+    width:100%;
+
+    top:0;
+
+    left:0;
+
+    z-index:999;
+
+    background:rgba(255,255,255,.90);
+
+    backdrop-filter:blur(14px);
+
+    border-bottom:1px solid rgba(0,0,0,.05);
+
+}
+
+.header .container{
+
+    height:85px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.logo{
+
+    font-size:34px;
+
+    font-weight:800;
+
+    letter-spacing:8px;
+
+}
+
+.menu{
+
+    display:flex;
+
+    gap:35px;
+
+}
+
+.menu a{
+
+    font-size:15px;
+
+    font-weight:500;
+
+    transition:.3s;
+
+    position:relative;
+
+}
+
+.menu a:hover{
+
+    color:#666;
+
+}
+
+.menu a::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:0;
+
+    height:2px;
+
+    background:#111;
+
+    left:0;
+
+    bottom:-8px;
+
+    transition:.3s;
+
+}
+
+.menu a:hover::after{
+
+    width:100%;
+
+}
+
+.acciones{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+}
+
+.acciones a{
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+.btn-carrito{
+
+    border:none;
+
+    background:#111;
+
+    color:white;
+
+    padding:13px 22px;
+
+    border-radius:999px;
+
+    cursor:pointer;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    transition:.3s;
+
+}
+
+.btn-carrito:hover{
+
+    transform:translateY(-3px);
+
+}
+
+#contador{
+
+    width:26px;
+
+    height:26px;
+
+    background:white;
+
+    color:#111;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-weight:700;
+
+}
+
+/*==========================================
+                HERO
+==========================================*/
+
+.hero{
+
+    position:relative;
+
+    height:100vh;
+
+    min-height:800px;
+
+    background:url("img/hero.jpg") center center/cover;
+
+    display:flex;
+
+    align-items:center;
+
+}
+
+.hero-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:rgba(0,0,0,.45);
+
+}
+
+.hero-contenido{
+
+    position:relative;
+
+    z-index:2;
+
+    width:92%;
+
+    max-width:1280px;
+
+    margin:auto;
+
+    color:white;
+
+}
+
+.tag{
+
+    display:inline-block;
+
+    background:white;
+
+    color:#111;
+
+    padding:10px 18px;
+
+    border-radius:999px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    margin-bottom:25px;
+
+}
+
+.hero h1{
+
+    font-size:78px;
+
+    max-width:760px;
+
+    line-height:1.1;
+
+    margin-bottom:25px;
+
+    font-weight:800;
+
+}
+
+.hero p{
+
+    max-width:620px;
+
+    font-size:21px;
+
+    line-height:1.8;
+
+    color:#f1f1f1;
+
+    margin-bottom:40px;
+
+}
+
+.hero-botones{
+
+    display:flex;
+
+    gap:18px;
+
+}
+
+.btn-principal{
+
+    background:white;
+
+    color:#111;
+
+    padding:18px 38px;
+
+    border-radius:999px;
+
+    font-weight:700;
+
+    transition:.3s;
+
+}
+
+.btn-principal:hover{
+
+    transform:translateY(-5px);
+
+}
+
+.btn-secundario{
+
+    border:2px solid white;
+
+    padding:18px 38px;
+
+    border-radius:999px;
+
+    color:white;
+
+    transition:.3s;
+
+}
+
+.btn-secundario:hover{
+
+    background:white;
+
+    color:#111;
+
+}
+
+/*==========================================
+            BENEFICIOS
+==========================================*/
+
+.beneficios{
+
+    padding:90px 0;
+
+    background:#fafafa;
+
+}
+
+.beneficios-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:30px;
+
+}
+
+.beneficio{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:35px;
+
+    box-shadow:var(--sombra);
+
+    transition:.3s;
+
+}
+
+.beneficio:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.icono{
+
+    font-size:40px;
+
+    margin-bottom:18px;
+
+}
+
+.beneficio h3{
+
+    margin-bottom:15px;
+
+    font-size:22px;
+
+}
+
+.beneficio p{
+
+    color:#666;
+
+    line-height:1.8;
+
+}
+
+/*==========================================
+            TITULOS
+==========================================*/
+
+.titulo-seccion{
+
+    text-align:center;
+
+    margin-bottom:70px;
+
+}
+
+.titulo-seccion span{
+
+    letter-spacing:5px;
+
+    font-size:13px;
+
+    color:#666;
+
+}
+
+.titulo-seccion h2{
+
+    font-size:52px;
+
+    margin-top:15px;
+
+    margin-bottom:20px;
+
+}
+
+.titulo-seccion p{
+
+    max-width:700px;
+
+    margin:auto;
+
+    color:#666;
+
+    line-height:1.8;
+
+}
+/*==========================================
+            COLECCIÓN
+==========================================*/
+
+.coleccion{
+
+    padding:120px 0;
+
+    background:white;
+
+}
+
+.productos-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+
+    gap:35px;
+
+}
+
+.producto{
+
+    background:white;
+
+    border:1px solid var(--grisBorde);
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    transition:var(--transicion);
+
+    box-shadow:0 8px 20px rgba(0,0,0,.03);
+
+}
+
+.producto:hover{
+
+    transform:translateY(-12px);
+
+    box-shadow:0 25px 45px rgba(0,0,0,.12);
+
+}
+
+.producto-imagen{
+
+    position:relative;
+
+    overflow:hidden;
+
+    height:430px;
+
+    background:#f3f3f3;
+
+}
+
+.producto-imagen img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    transition:.6s;
+
+}
+
+.producto:hover .producto-imagen img{
+
+    transform:scale(1.08);
+
+}
+
+.badge{
+
+    position:absolute;
+
+    top:18px;
+
+    left:18px;
+
+    background:#111;
+
+    color:white;
+
+    padding:8px 14px;
+
+    border-radius:50px;
+
+    font-size:12px;
+
+    font-weight:600;
+
+}
+
+.producto-info{
+
+    padding:28px;
+
+}
+
+.producto-info h3{
+
+    font-size:28px;
+
+    margin-bottom:8px;
+
+}
+
+.producto-info span{
+
+    color:#777;
+
+    display:block;
+
+    margin-bottom:18px;
+
+}
+
+.precio{
+
+    font-size:30px;
+
+    font-weight:700;
+
+    margin-bottom:20px;
+
+}
+
+.descripcion{
+
+    color:#666;
+
+    line-height:1.8;
+
+    margin-bottom:25px;
+
+}
+
+.tallas{
+
+    display:flex;
+
+    gap:12px;
+
+    margin-bottom:25px;
+
+}
+
+.tallas button{
+
+    width:48px;
+
+    height:48px;
+
+    border-radius:50%;
+
+    border:1px solid #ccc;
+
+    background:white;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    font-weight:600;
+
+}
+
+.tallas button:hover{
+
+    background:#111;
+
+    color:white;
+
+}
+
+.btn-comprar{
+
+    width:100%;
+
+    padding:18px;
+
+    border:none;
+
+    background:#111;
+
+    color:white;
+
+    border-radius:14px;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.btn-comprar:hover{
+
+    background:#333;
+
+}
+
+/*==========================================
+            FILOSOFÍA
+==========================================*/
+
+.filosofia{
+
+    background:#111;
+
+    color:white;
+
+    padding:140px 20px;
+
+    text-align:center;
+
+}
+
+.filosofia span{
+
+    letter-spacing:6px;
+
+    color:#aaa;
+
+}
+
+.filosofia h2{
+
+    font-size:58px;
+
+    margin:30px auto;
+
+    max-width:900px;
+
+    line-height:1.2;
+
+}
+
+.filosofia p{
+
+    max-width:820px;
+
+    margin:auto;
+
+    color:#d5d5d5;
+
+    font-size:20px;
+
+    line-height:2;
+
+}
+
+/*==========================================
+            NOSOTROS
+==========================================*/
+
+.nosotros{
+
+    padding:120px 0;
+
+}
+
+.nosotros-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:35px;
+
+}
+
+.card-info{
+
+    background:#fafafa;
+
+    border-radius:20px;
+
+    padding:40px;
+
+    transition:.3s;
+
+    border:1px solid #ececec;
+
+}
+
+.card-info:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:var(--sombra);
+
+}
+
+.card-info h3{
+
+    margin-bottom:20px;
+
+    font-size:28px;
+
+}
+
+.card-info p{
+
+    color:#666;
+
+    line-height:1.9;
+
+}
+
+/*==========================================
+            PROMOCIONES
+==========================================*/
+
+.promociones{
+
+    background:#f7f7f7;
+
+    padding:120px 0;
+
+}
+
+.promo-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:30px;
+
+}
+
+.promo-card{
+
+    background:white;
+
+    padding:50px;
+
+    text-align:center;
+
+    border-radius:20px;
+
+    transition:.3s;
+
+    box-shadow:var(--sombra);
+
+}
+
+.promo-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.promo-card h3{
+
+    font-size:32px;
+
+    margin-bottom:20px;
+
+}
+
+.promo-card span{
+
+    font-size:44px;
+
+    font-weight:700;
+
+}
+
+/*==========================================
+            CÓMO COMPRAR
+==========================================*/
+
+.como-comprar{
+
+    padding:120px 0;
+
+}
+
+.pasos-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:30px;
+
+}
+
+.paso{
+
+    background:white;
+
+    border:1px solid #ececec;
+
+    border-radius:20px;
+
+    padding:40px;
+
+    text-align:center;
+
+    transition:.3s;
+
+}
+
+.paso:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:var(--sombra);
+
+}
+
+.numero{
+
+    width:70px;
+
+    height:70px;
+
+    background:#111;
+
+    color:white;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin:auto;
+
+    margin-bottom:25px;
+
+    font-size:26px;
+
+    font-weight:700;
+
+}
+
+.paso h3{
+
+    margin-bottom:18px;
+
+}
+
+.paso p{
+
+    color:#666;
+
+    line-height:1.8;
+
+}
+/*==========================================
+                ENVÍOS
+==========================================*/
+
+.envios{
+
+    padding:120px 0;
+
+    background:#fafafa;
+
+}
+
+.envios-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:30px;
+
+}
+
+.envio{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:40px;
+
+    text-align:center;
+
+    box-shadow:var(--sombra);
+
+    transition:.3s;
+
+}
+
+.envio:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.envio h3{
+
+    margin-bottom:20px;
+
+    font-size:24px;
+
+}
+
+.envio strong{
+
+    display:block;
+
+    margin-top:15px;
+
+    font-size:28px;
+
+}
+
+
+
+
+
+/*==========================================
+            TABLA DE TALLAS
+==========================================*/
+
+.tallas{
+
+    padding:120px 0;
+
+}
+
+.tabla-tallas{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    background:white;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    box-shadow:var(--sombra);
+
+}
+
+.tabla-tallas thead{
+
+    background:#111;
+
+    color:white;
+
+}
+
+.tabla-tallas th{
+
+    padding:22px;
+
+    font-size:18px;
+
+}
+
+.tabla-tallas td{
+
+    padding:22px;
+
+    text-align:center;
+
+    border-bottom:1px solid #eee;
+
+}
+
+.tabla-tallas tbody tr:hover{
+
+    background:#fafafa;
+
+}
+
+
+
+
+
+/*==========================================
+                FAQ
+==========================================*/
+
+.faq{
+
+    padding:120px 0;
+
+    background:white;
+
+}
+
+.faq-grid{
+
+    display:grid;
+
+    gap:25px;
+
+}
+
+.faq-item{
+
+    background:#fafafa;
+
+    border-radius:18px;
+
+    padding:35px;
+
+    transition:.3s;
+
+    border:1px solid #ececec;
+
+}
+
+.faq-item:hover{
+
+    box-shadow:var(--sombra);
+
+}
+
+.faq-item h3{
+
+    margin-bottom:15px;
+
+    font-size:24px;
+
+}
+
+.faq-item p{
+
+    color:#666;
+
+    line-height:1.9;
+
+}
+
+
+
+
+
+/*==========================================
+            INSTAGRAM
+==========================================*/
+
+.instagram{
+
+    background:#111;
+
+    color:white;
+
+    padding:140px 20px;
+
+    text-align:center;
+
+}
+
+.instagram span{
+
+    letter-spacing:6px;
+
+    color:#bbb;
+
+}
+
+.instagram h2{
+
+    font-size:54px;
+
+    margin:25px 0;
+
+}
+
+.instagram p{
+
+    color:#ddd;
+
+    max-width:700px;
+
+    margin:auto;
+
+    line-height:1.8;
+
+    margin-bottom:40px;
+
+}
+
+.btn-instagram{
+
+    display:inline-block;
+
+    background:white;
+
+    color:#111;
+
+    padding:18px 45px;
+
+    border-radius:999px;
+
+    font-weight:700;
+
+    transition:.3s;
+
+}
+
+.btn-instagram:hover{
+
+    transform:translateY(-5px);
+
+}
+
+
+
+
+
+/*==========================================
+                CARRITO
+==========================================*/
+
+.carrito{
+
+    position:fixed;
+
+    right:-500px;
+
+    top:0;
+
+    width:450px;
+
+    height:100vh;
+
+    background:white;
+
+    z-index:9999;
+
+    box-shadow:-10px 0 35px rgba(0,0,0,.20);
+
+    transition:.4s;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.carrito.activo{
+
+    right:0;
+
+}
+
+.carrito-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:30px;
+
+    border-bottom:1px solid #eee;
+
+}
+
+.carrito-header h2{
+
+    font-size:28px;
+
+}
+
+.carrito-header button{
+
+    width:42px;
+
+    height:42px;
+
+    border:none;
+
+    background:#111;
+
+    color:white;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+}
+
+#itemsCarrito{
+
+    flex:1;
+
+    overflow-y:auto;
+
+    padding:25px;
+
+}
+
+.item-carrito{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-bottom:25px;
+
+    border-bottom:1px solid #eee;
+
+    padding-bottom:20px;
+
+}
+
+.item-carrito img{
+
+    width:90px;
+
+    height:90px;
+
+    object-fit:cover;
+
+    border-radius:12px;
+
+}
+
+.item-info{
+
+    flex:1;
+
+}
+
+.item-info h4{
+
+    margin-bottom:8px;
+
+}
+
+.item-info p{
+
+    color:#666;
+
+    margin-bottom:5px;
+
+}
+
+
+
+
+
+.resumen{
+
+    padding:25px;
+
+    border-top:1px solid #eee;
+
+}
+
+.resumen div{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:15px;
+
+}
+
+.total{
+
+    font-size:22px;
+
+    font-weight:700;
+
+    border-top:1px solid #ddd;
+
+    padding-top:20px;
+
+}
+
+
+
+
+
+.datos-cliente{
+
+    padding:25px;
+
+}
+
+.datos-cliente h3{
+
+    margin-bottom:20px;
+
+}
+
+.datos-cliente input,
+
+.datos-cliente textarea,
+
+.datos-cliente select{
+
+    width:100%;
+
+    padding:16px;
+
+    margin-bottom:15px;
+
+    border-radius:12px;
+
+    border:1px solid #ddd;
+
+    font-family:Poppins,sans-serif;
+
+}
+
+.datos-cliente textarea{
+
+    resize:none;
+
+    height:90px;
+
+}
+
+
+
+
+
+.btn-whatsapp{
+
+    margin:25px;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#25D366;
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.btn-whatsapp:hover{
+
+    transform:translateY(-3px);
+
+}
+
+
+
+
+
+.overlay-carrito{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,.45);
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.3s;
+
+    z-index:9998;
+
+}
+
+.overlay-carrito.activo{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+/*==========================================
+                FOOTER
+==========================================*/
+
+.footer{
+
+    background:#111;
+
+    color:white;
+
+    padding:90px 0 30px;
+
+}
+
+.footer-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:50px;
+
+    margin-bottom:60px;
+
+}
+
+.footer-col h2{
+
+    font-size:38px;
+
+    letter-spacing:8px;
+
+    margin-bottom:20px;
+
+}
+
+.footer-col h3{
+
+    margin-bottom:20px;
+
+    font-size:22px;
+
+}
+
+.footer-col p{
+
+    color:#cfcfcf;
+
+    line-height:1.9;
+
+    margin-bottom:15px;
+
+}
+
+.footer-col a{
+
+    display:block;
+
+    color:#cfcfcf;
+
+    margin-bottom:12px;
+
+    transition:.3s;
+
+}
+
+.footer-col a:hover{
+
+    color:white;
+
+    transform:translateX(6px);
+
+}
+
+.footer-bottom{
+
+    border-top:1px solid rgba(255,255,255,.1);
+
+    padding-top:30px;
+
+    text-align:center;
+
+}
+
+.footer-bottom p{
+
+    color:#999;
+
+}
+
+
+
+
+
+/*==========================================
+            WHATSAPP FLOTANTE
+==========================================*/
+
+.whatsapp-float{
+
+    position:fixed;
+
+    right:30px;
+
+    bottom:30px;
+
+    width:65px;
+
+    height:65px;
+
+    border-radius:50%;
+
+    background:#25D366;
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:30px;
+
+    text-decoration:none;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+
+    z-index:999;
+
+    transition:.3s;
+
+}
+
+.whatsapp-float:hover{
+
+    transform:scale(1.12);
+
+}
+
+
+
+
+
+/*==========================================
+                LOADER
+==========================================*/
+
+.loader{
+
+    position:fixed;
+
+    inset:0;
+
+    background:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:99999;
+
+    transition:.6s;
+
+}
+
+.loader.oculto{
+
+    opacity:0;
+
+    visibility:hidden;
+
+}
+
+.loader-logo{
+
+    font-size:50px;
+
+    font-weight:800;
+
+    letter-spacing:12px;
+
+    animation:latido 1.2s infinite;
+
+}
+
+@keyframes latido{
+
+    0%{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+    50%{
+
+        transform:scale(1.08);
+
+        opacity:.7;
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+
+
+
+
+/*==========================================
+            ANIMACIONES
+==========================================*/
+
+.fade-up{
+
+    opacity:0;
+
+    transform:translateY(40px);
+
+    transition:.8s;
+
+}
+
+.fade-up.visible{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+
+
+
+
+/*==========================================
+                SCROLLBAR
+==========================================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#f5f5f5;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#222;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#000;
+
+}
+
+
+
+
+
+/*==========================================
+            RESPONSIVE TABLET
+==========================================*/
+
+@media(max-width:1100px){
+
+    .hero h1{
+
+        font-size:58px;
+
+    }
+
+    .beneficios-grid,
+
+    .promo-grid,
+
+    .envios-grid,
+
+    .pasos-grid,
+
+    .footer-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .nosotros-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+
+
+
+
+/*==========================================
+            RESPONSIVE MÓVIL
+==========================================*/
+
+@media(max-width:768px){
+
+    .header .container{
+
+        flex-direction:column;
+
+        height:auto;
+
+        padding:20px 0;
+
+        gap:20px;
+
+    }
+
+    .menu{
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+
+        gap:18px;
+
+    }
+
+    .acciones{
+
+        flex-direction:column;
+
+        gap:15px;
+
+    }
+
+    .hero{
+
+        min-height:720px;
+
+        text-align:center;
+
+    }
+
+    .hero h1{
+
+        font-size:42px;
+
+    }
+
+    .hero p{
+
+        font-size:17px;
+
+    }
+
+    .hero-botones{
+
+        flex-direction:column;
+
+        align-items:center;
+
+    }
+
+    .beneficios-grid,
+
+    .productos-grid,
+
+    .promo-grid,
+
+    .pasos-grid,
+
+    .envios-grid,
+
+    .footer-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .producto-imagen{
+
+        height:350px;
+
+    }
+
+    .filosofia h2{
+
+        font-size:38px;
+
+    }
+
+    .instagram h2{
+
+        font-size:38px;
+
+    }
+
+    .titulo-seccion h2{
+
+        font-size:36px;
+
+    }
+
+    .carrito{
+
+        width:100%;
+
+    }
+
+    .tabla-tallas{
+
+        display:block;
+
+        overflow-x:auto;
+
+    }
+
+}
+
+
+
+
+
+/*==========================================
+            RESPONSIVE PEQUEÑO
+==========================================*/
+
+@media(max-width:480px){
+
+    .logo{
+
+        font-size:28px;
+
+        letter-spacing:5px;
+
+    }
+
+    .hero{
+
+        min-height:650px;
+
+    }
+
+    .hero h1{
+
+        font-size:34px;
+
+    }
+
+    .hero p{
+
+        font-size:15px;
+
+    }
+
+    .btn-principal,
+
+    .btn-secundario{
+
+        width:100%;
+
+        text-align:center;
+
+    }
+
+    .btn-whatsapp{
+
+        font-size:15px;
+
+    }
+
+    .whatsapp-float{
+
+        width:58px;
+
+        height:58px;
+
+        font-size:26px;
+
+        right:20px;
+
+        bottom:20px;
+
+    }
+
+}
